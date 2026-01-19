@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Manager | Premium File Editor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <!-- Note: FontAwesome kit might need replacement if it doesn't work, using SVGs or CDN if needed -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="glass-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-layer-group"></i>
+                <h2>Make Manager</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active" onclick="switchTab('dashboard')"><i class="fa-solid fa-chart-pie"></i> Dashboard
+                    </li>
+                    <li onclick="switchTab('convert')"><i class="fa-solid fa-file-arrow-up"></i> Convert</li>
+                    <li onclick="switchTab('merge')"><i class="fa-solid fa-object-group"></i> Merge</li>
+                    <li onclick="switchTab('scan')"><i class="fa-solid fa-camera"></i> Scan (Cam)</li>
+                    <li onclick="switchTab('clean')"><i class="fa-solid fa-wand-magic-sparkles"></i> Cleaner</li>
+                    <li onclick="switchTab('history')"><i class="fa-solid fa-clock-rotate-left"></i> History</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="tab-content active">
+                <header>
+                    <h1>Dashboard Overview</h1>
+                    <p>Track your file operations in real-time.</p>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="icon-box"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                        <div class="stat-info">
+                            <h3 id="current-uploads">0</h3>
+                            <p>Current Uploads</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-box"><i class="fa-solid fa-check-double"></i></div>
+                        <div class="stat-info">
+                            <h3 id="total-processed">0</h3>
+                            <p>Files Processed</p>
+                        </div>
+                    </div>
+                    <!-- Add more stats as needed -->
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <ul id="activity-log">
+                        <li>System initialized...</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Convert Section -->
+            <section id="convert" class="tab-content">
+                <header>
+                    <h1>File Converter</h1>
+                    <p>Transform documents to different formats instantly.</p>
+                </header>
+
+                <div class="conversion-tools">
+                    <div class="tool-card file-drop-area" id="drop-area-convert">
+                        <i class="fa-solid fa-file-import"></i>
+                        <h3>Drop Files Here</h3>
+                        <p>or click to upload multiple</p>
+                        <input type="file" id="fileElem-convert" multiple onchange="handleFiles(this.files, 'convert')">
+                    </div>
+
+                    <div class="options-panel">
+                        <h3>Select Format</h3>
+                        <div class="format-buttons">
+                            <button onclick="setTargetFormat('pdf')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+                            <button onclick="setTargetFormat('png')"><i class="fa-solid fa-image"></i> PNG</button>
+                            <button onclick="setTargetFormat('docx')"><i class="fa-solid fa-file-word"></i>
+                                Word</button>
+                            <button onclick="setTargetFormat('pptx')"><i class="fa-solid fa-file-powerpoint"></i>
+                                PPT</button>
+                            <button onclick="setTargetFormat('zip')"><i class="fa-solid fa-file-zipper"></i>
+                                Zip</button>
+                        </div>
+                        <button class="action-btn" onclick="processConversion()">Convert Now</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Merge Section -->
+            <section id="merge" class="tab-content">
+                <header>
+                    <h1>Merge Files</h1>
+                    <p>Combine multiple PDFs into a single document.</p>
+                </header>
+                <div class="conversion-tools">
+                    <div class="tool-card file-drop-area" id="drop-area-merge">
+                        <i class="fa-solid fa-copy"></i>
+                        <h3>Drop PDF Files Here</h3>
+                        <p>or click to upload multiple</p>
+                        <input type="file" id="fileElem-merge" multiple accept=".pdf"
+                            onchange="handleFiles(this.files, 'merge')">
+                        <div id="file-list-merge"></div>
+                    </div>
+                    <button class="action-btn" onclick="processMerge()">Merge PDFs</button>
+                </div>
+            </section>
+
+            <!-- Scan Section -->
+            <section id="scan" class="tab-content">
+                <header>
+                    <h1>Scan to PDF</h1>
+                    <p>Upload images to convert to a single PDF.</p>
+                </header>
+                <div class="conversion-tools">
+                    <div class="tool-card file-drop-area" id="drop-area-scan">
+                        <i class="fa-solid fa-camera-retro"></i>
+                        <h3>Drop Images Here</h3>
+                        <p>JPG, PNG supported</p>
+                        <input type="file" id="fileElem-scan" multiple accept="image/*"
+                            onchange="handleFiles(this.files, 'scan')">
+                    </div>
+                    <button class="action-btn" onclick="processScan()">Create PDF</button>
+                </div>
+            </section>
+
+            <!-- Cleaner Section -->
+            <section id="clean" class="tab-content">
+                <header>
+                    <h1>Watermark Remover</h1>
+                    <p>Clean your documents and images.</p>
+                </header>
+                <div class="conversion-tools">
+                    <div class="tool-card file-drop-area" id="drop-area-clean">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <h3>Drop File Here</h3>
+                        <p>PDF or Image</p>
+                        <input type="file" id="fileElem-clean" onchange="handleFiles(this.files, 'clean')">
+                    </div>
+                    <button class="action-btn" onclick="processClean()">Remove Watermark</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

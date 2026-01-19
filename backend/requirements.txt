@@ -1,0 +1,10 @@
+flask
+flask-cors
+werkzeug
+pdf2image
+python-docx
+python-pptx
+pypdf
+Pillow
+openpyxl
+reportlab
